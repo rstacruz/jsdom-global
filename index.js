@@ -2,8 +2,6 @@
  * enables jsdom globally.
  */
 
-var dom = require('jsdom/lib/jsdom/living')
-
 var defaultHtml = '<!doctype html><html><head><meta charset="utf-8">' +
   '</head><body></body></html>'
 
@@ -32,6 +30,7 @@ module.exports = function globalJsdom (html, options) {
   }
 
   var jsdom = require('jsdom')
+  var dom = require('jsdom/lib/jsdom/living')
   var document = jsdom.jsdom(html, options)
   var window = document.defaultView
   var keys = []
@@ -42,8 +41,10 @@ module.exports = function globalJsdom (html, options) {
     global[key] = window[key]
   })
 
+  keys.push('document', 'window')
   global.document = document
   global.window = window
+
   window.console = global.console
   document.destroy = cleanup
 
