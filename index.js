@@ -30,18 +30,21 @@ module.exports = function globalJsdom (html, options) {
   }
 
   var jsdom = require('jsdom')
+  var dom = require('jsdom/lib/jsdom/living')
   var document = jsdom.jsdom(html, options)
   var window = document.defaultView
   var keys = []
 
-  Object.keys(window).forEach(function (key) {
+  Object.keys(dom).forEach(function (key) {
     if (blacklist.indexOf(key) !== -1) return
     keys.push(key)
     global[key] = window[key]
   })
 
+  keys.push('document', 'window')
   global.document = document
   global.window = window
+
   window.console = global.console
   document.destroy = cleanup
 
