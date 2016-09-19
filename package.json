@@ -22,8 +22,10 @@
     "url": "https://github.com/rstacruz/jsdom-global/issues"
   },
   "homepage": "https://github.com/rstacruz/jsdom-global#readme",
+  "dependencies": {
+    "jsdom": "9.0.0"
+  },
   "devDependencies": {
-    "jsdom": "9.0.0",
     "standard": "7.0.1",
     "tape": "4.4.0"
   }
