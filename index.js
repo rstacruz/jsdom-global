@@ -36,7 +36,6 @@ module.exports = function globalJsdom (html, options) {
   global.document = window.document
   global.window = window
   window.console = global.console
-  global.InputEvent = window.InputEvent
   document.destroy = cleanup
 
   function cleanup () {

@@ -27,6 +27,7 @@ var LIVING_KEYS = [
   'TouchEvent',
   'ProgressEvent',
   'EventTarget',
+  'InputEvent',
   'Location',
   'History',
   'HTMLElement',
