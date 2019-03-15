@@ -159,6 +159,7 @@ var OTHER_KEYS = [
   'pageXOffset',
   'pageYOffset',
   'parent',
+  'performance',
   'postMessage',
   'print',
   'prompt',
