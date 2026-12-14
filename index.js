@@ -29,7 +29,14 @@ module.exports = function globalJsdom (html, options) {
   var document = new jsdom.JSDOM(html, options)
   var window = document.window
 
-  KEYS.forEach(function (key) {
+  // Keep Node's own atob/btoa. jsdom >= 23 defines window.atob/btoa as
+  // wrappers that call the global ones, so copying them onto the global makes
+  // them call themselves until the stack overflows.
+  var keys = KEYS.filter(function (key) {
+    return !((key === 'atob' || key === 'btoa') && typeof global[key] === 'function')
+  })
+
+  keys.forEach(function (key) {
     global[key] = window[key]
   })
 
@@ -39,7 +46,7 @@ module.exports = function globalJsdom (html, options) {
   document.destroy = cleanup
 
   function cleanup () {
-    KEYS.forEach(function (key) { delete global[key] })
+    keys.forEach(function (key) { delete global[key] })
   }
 
   return cleanup
